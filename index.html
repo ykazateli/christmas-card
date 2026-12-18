@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Рождеством Христовым! — Указатели</title>
+<meta name="description" content="Рождественская открытка от Библейской студии «Указатели».">
+<meta property="og:title" content="С Рождеством Христовым!">
+<meta property="og:description" content="Открытка от студии «Указатели»: «Ибо ныне родился вам в городе Давидовом Спаситель, Который есть Христос Господь» (Луки 2:11)">
+<meta property="og:image" content="https://ykazateli.com/assets/og-image.png">
+<meta property="og:url" content="https://ykazateli.com/christmas-card/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/Logo.png">
+<style>
+    :root {
+        --cream: #fff6e8;
+        --brown: #4a3520;
+        --brown-mid: #6f5233;
+        --gold: #ffd86a;
+        --gold-deep: #f0b53a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+        margin: 0;
+        min-height: 100%;
+        font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--cream);
+        overflow-x: hidden;
+    }
+    body {
+        min-height: 100vh;
+        background:
+            radial-gradient(ellipse at 50% -10%, #2a3f6e 0%, #12203f 42%, #070e1e 100%);
+        position: relative;
+    }
+
+    /* ---------- звёздное небо ---------- */
+    #stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }
+    .s {
+        position: absolute;
+        width: 2px; height: 2px;
+        border-radius: 50%;
+        background: #fff;
+        opacity: .7;
+        animation: tw 3.4s ease-in-out infinite;
+    }
+    .s.big { width: 3px; height: 3px; opacity: .9; }
+    @keyframes tw {
+        0%, 100% { opacity: .75; transform: scale(1); }
+        50% { opacity: .2; transform: scale(.55); }
+    }
+
+    /* ---------- снег ---------- */
+    #snow {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* ---------- декор: холмы, веточки ---------- */
+    .hills {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        width: 100%;
+        height: auto;
+        z-index: 0;
+        pointer-events: none;
+        opacity: .95;
+    }
+    .branch {
+        position: fixed;
+        width: min(36vw, 270px);
+        height: auto;
+        z-index: 0;
+        pointer-events: none;
+        opacity: .8;
+    }
+    .branch--tl { top: -12px; left: -12px; }
+    .branch--tr { top: -12px; right: -12px; transform: scaleX(-1); }
+    .branch--bl { bottom: -12px; left: -12px; transform: scaleY(-1); opacity: .55; }
+    .branch--br { bottom: -12px; right: -12px; transform: scale(-1, -1); opacity: .55; }
+
+    /* ---------- кнопка музыки ---------- */
+    .music-btn {
+        position: fixed;
+        right: 16px; bottom: 16px;
+        z-index: 6;
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,.28);
+        background: rgba(8,16,34,.6);
+        color: #ffe08a;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        transition: transform .15s ease, background-color .15s ease;
+        backdrop-filter: blur(6px);
+    }
+    .music-btn:hover { transform: translateY(-2px); background: rgba(14,26,52,.85); }
+    .music-btn svg { width: 22px; height: 22px; display: block; }
+    .music-btn .waves { opacity: .2; transition: opacity .2s ease; }
+    .music-btn.is-playing .waves { opacity: 1; }
+    .music-btn .slash { opacity: 1; transition: opacity .2s ease; }
+    .music-btn.is-playing .slash { opacity: 0; }
+
+    /* ---------- сцена ---------- */
+    .stage {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 28px 18px 40px;
+    }
+
+    /* Вступление */
+    .intro {
+        grid-area: 1 / 1;
+        text-align: center;
+        max-width: 640px;
+        transition: opacity .7s ease, transform .7s ease, visibility 0s linear .7s;
+    }
+    body.opened .intro {
+        opacity: 0;
+        transform: translateY(-26px) scale(.96);
+        pointer-events: none;
+        visibility: hidden;
+    }
+    .brand {
+        font-size: .82rem;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: rgba(255, 246, 232, .62);
+        margin-bottom: 26px;
+    }
+    .star-wrap {
+        margin: 0 auto 10px;
+        width: 120px;
+        height: 120px;
+        display: grid;
+        place-items: center;
+        filter: drop-shadow(0 0 26px rgba(255, 214, 106, .8));
+        animation: glow 3.2s ease-in-out infinite;
+    }
+    .star-wrap svg { width: 110px; height: 110px; }
+    @keyframes glow {
+        0%, 100% { filter: drop-shadow(0 0 22px rgba(255, 214, 106, .65)); }
+        50% { filter: drop-shadow(0 0 40px rgba(255, 222, 130, 1)); }
+    }
+    h1 {
+        font-size: clamp(1.9rem, 5.5vw, 3rem);
+        line-height: 1.12;
+        margin: 0 0 18px;
+        font-weight: 800;
+        letter-spacing: -.01em;
+        color: #fffdf6;
+    }
+    .verse {
+        font-size: clamp(.98rem, 2.4vw, 1.1rem);
+        line-height: 1.6;
+        color: rgba(255, 246, 232, .82);
+        margin: 0 0 30px;
+    }
+    .verse span {
+        display: block;
+        margin-top: 6px;
+        font-size: .85em;
+        letter-spacing: .06em;
+        color: var(--gold);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 1.02rem;
+        padding: 15px 34px;
+        border-radius: 999px;
+        color: #3a2a12;
+        background: linear-gradient(135deg, #ffe08a 0%, #f3bd45 100%);
+        box-shadow: 0 10px 30px rgba(240, 181, 58, .35), inset 0 1px 0 rgba(255,255,255,.5);
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(240, 181, 58, .45), inset 0 1px 0 rgba(255,255,255,.5); }
+    .btn:active { transform: translateY(0); }
+    .btn--ghost {
+        background: transparent;
+        color: var(--brown);
+        box-shadow: inset 0 0 0 2px rgba(74, 53, 32, .25);
+    }
+    .btn--ghost:hover { box-shadow: inset 0 0 0 2px rgba(74, 53, 32, .5); transform: translateY(-2px); }
+
+    /* Открытая открытка */
+    .card {
+        width: min(580px, 100%);
+        background: linear-gradient(180deg, #fffaf0 0%, #fdf1dc 100%);
+        color: var(--brown);
+        border-radius: 26px;
+        padding: 40px 34px 34px;
+        text-align: center;
+        box-shadow:
+            0 24px 70px rgba(0, 0, 0, .55),
+            0 0 0 1px rgba(255, 255, 255, .25),
+            inset 0 0 0 1px rgba(180, 138, 98, .25);
+        grid-area: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(26px) scale(.94) rotateX(8deg);
+        transform-origin: 50% 30%;
+        transition: opacity .7s ease, transform .7s cubic-bezier(.2, .9, .3, 1.1);
+    }
+    body.opened .card {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1) rotateX(0);
+    }
+    .card__star svg { width: 62px; height: 62px; filter: drop-shadow(0 0 14px rgba(255, 190, 70, .55)); }
+    .card h2 {
+        font-size: clamp(1.6rem, 4.6vw, 2.1rem);
+        margin: 14px 0 10px;
+        color: var(--brown);
+        font-weight: 800;
+    }
+    .card p {
+        font-size: 1rem;
+        line-height: 1.62;
+        color: var(--brown-mid);
+        margin: 0 0 14px;
+        max-width: 46ch;
+    }
+    .card .card__verse {
+        margin: 18px 0 16px;
+        padding: 14px 18px;
+        border-top: 1px solid rgba(180, 138, 98, .35);
+        border-bottom: 1px solid rgba(180, 138, 98, .35);
+        font-size: .97rem;
+        color: #5a4126;
+        line-height: 1.55;
+    }
+    .card .card__verse cite {
+        display: block;
+        margin-top: 6px;
+        font-style: normal;
+        font-size: .82rem;
+        letter-spacing: .06em;
+        color: #a67a4a;
+    }
+    .card__sign {
+        margin-top: 4px;
+        font-weight: 700;
+        color: #6f5233;
+        font-size: .95rem;
+    }
+    .card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 24px;
+    }
+    .card__actions .btn { padding: 12px 24px; font-size: .95rem; }
+    .card__foot {
+        margin-top: 22px;
+        font-size: .8rem;
+        color: #9c8266;
+    }
+    .card__foot a { color: #a67a4a; text-decoration: none; border-bottom: 1px solid rgba(166, 122, 74, .4); }
+
+    @media (max-width: 520px) {
+        .card { padding: 30px 20px 26px; border-radius: 22px; }
+        .brand { margin-bottom: 18px; }
+        .star-wrap { width: 96px; height: 96px; }
+        .star-wrap svg { width: 88px; height: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .s, .star-wrap { animation: none; }
+        #snow { display: none; }
+        .intro, .card { transition: none; }
+    }
+</style>
+</head>
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+
+<svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,240 C120,210 240,215 360,235 C480,255 600,250 720,235 C840,220 980,200 1100,215 C1220,230 1330,245 1440,230 L1440,320 L0,320 Z" fill="#0c1830"/>
+    <path d="M0,272 C160,250 300,255 440,266 C600,277 760,255 900,250 C1040,245 1200,260 1440,255 L1440,320 L0,320 Z" fill="#101f3a"/>
+</svg>
+
+<svg class="branch branch--tl" viewBox="0 0 270 210" aria-hidden="true"></svg>
+<svg class="branch branch--tr" viewBox="0 0 270 210" aria-hidden="true"></svg>
+<svg class="branch branch--bl" viewBox="0 0 270 210" aria-hidden="true"></svg>
+<svg class="branch branch--br" viewBox="0 0 270 210" aria-hidden="true"></svg>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Включить музыку">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>
+        <path class="waves" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/>
+        <path class="slash" d="M4 4l16 16"/>
+    </svg>
+</button>
+
+<main class="stage">
+
+    <section class="intro" id="intro">
+        <div class="brand">Библейская студия «Указатели»</div>
+
+        <div class="star-wrap" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <radialGradient id="starG" cx="50%" cy="46%" r="55%">
+                        <stop offset="0%" stop-color="#fffbe6"/>
+                        <stop offset="45%" stop-color="#ffe08a"/>
+                        <stop offset="100%" stop-color="#f0b53a"/>
+                    </radialGradient>
+                </defs>
+                <polygon points="50,3 62,35 96,36 69,57 79,91 50,71 21,91 31,57 4,36 38,35"
+                         fill="url(#starG)"/>
+            </svg>
+        </div>
+
+        <h1>С Рождеством<br>Христовым!</h1>
+
+        <p class="verse">
+            «Ибо ныне родился вам в городе Давидовом Спаситель,
+            Который есть Христос Господь»
+            <span>Луки 2:11</span>
+        </p>
+
+        <button class="btn" id="openBtn" type="button">Открыть открытку</button>
+    </section>
+
+    <section class="card" id="card" aria-live="polite">
+        <div class="card__star" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <radialGradient id="starGcard" cx="50%" cy="46%" r="55%">
+                        <stop offset="0%" stop-color="#fffbe6"/>
+                        <stop offset="45%" stop-color="#ffe08a"/>
+                        <stop offset="100%" stop-color="#f0b53a"/>
+                    </radialGradient>
+                </defs>
+                <polygon points="50,3 62,35 96,36 69,57 79,91 50,71 21,91 31,57 4,36 38,35"
+                         fill="url(#starGcard)"/>
+            </svg>
+        </div>
+
+        <h2>Дорогие друзья!</h2>
+
+        <p>Поздравляем вас с Рождеством Христовым!</p>
+
+        <p>
+            В эту ночь две тысячи лет назад в Вифлееме родился Спаситель мира.
+            Он пришёл не в царский дворец, а в хлев — чтобы быть рядом с каждым из нас.
+        </p>
+
+        <p>
+            Пусть свет Вифлеемской звезды освещает ваш путь,
+            а мир, радость и любовь Христова наполняют ваш дом.
+        </p>
+
+        <div class="card__verse">
+            «Слава в вышних Богу, и на земле мир, в человеках благоволение!»
+            <cite>Луки 2:14</cite>
+        </div>
+
+        <div class="card__sign">С любовью,<br>Библейская студия «Указатели»</div>
+
+        <div class="card__actions">
+            <a class="btn" id="vkShare" href="#" target="_blank" rel="noopener">Поделиться во ВКонтакте</a>
+            <a class="btn btn--ghost" href="https://ykazateli.com">Ещё материалы</a>
+        </div>
+
+        <div class="card__foot">
+            Библейская студия «Указатели» · <a href="https://ykazateli.com">ykazateli.com</a>
+        </div>
+    </section>
+
+</main>
+
+<script>
+(function () {
+    // ---------- звёзды ----------
+    var stars = document.getElementById('stars');
+    var count = Math.min(110, Math.round(window.innerWidth * window.innerHeight / 11000));
+    for (var i = 0; i < count; i++) {
+        var s = document.createElement('span');
+        s.className = 's' + (Math.random() > 0.85 ? ' big' : '');
+        s.style.left = (Math.random() * 100).toFixed(2) + '%';
+        s.style.top = (Math.random() * 100).toFixed(2) + '%';
+        s.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
+        s.style.animationDuration = (2.4 + Math.random() * 2.4).toFixed(2) + 's';
+        stars.appendChild(s);
+    }
+
+    // ---------- еловые веточки ----------
+    var NS = 'http://www.w3.org/2000/svg';
+    function drawBranch(svg) {
+        var p0 = { x: 2, y: 10 }, p1 = { x: 120, y: 35 }, p2 = { x: 258, y: 196 };
+        function pt(t) {
+            var mt = 1 - t;
+            return {
+                x: mt * mt * p0.x + 2 * mt * t * p1.x + t * t * p2.x,
+                y: mt * mt * p0.y + 2 * mt * t * p1.y + t * t * p2.y,
+                dx: 2 * mt * (p1.x - p0.x) + 2 * t * (p2.x - p1.x),
+                dy: 2 * mt * (p1.y - p0.y) + 2 * t * (p2.y - p1.y)
+            };
+        }
+        var stem = document.createElementNS(NS, 'path');
+        stem.setAttribute('d', 'M2,10 Q120,35 258,196');
+        stem.setAttribute('fill', 'none');
+        stem.setAttribute('stroke', '#1f4230');
+        stem.setAttribute('stroke-width', '7');
+        stem.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(stem);
+
+        var count = 30;
+        for (var i = 1; i < count; i++) {
+            var t = i / count;
+            var q = pt(t);
+            var len = Math.sqrt(q.dx * q.dx + q.dy * q.dy) || 1;
+            var dx = q.dx / len, dy = q.dy / len;
+            var nx = -dy, ny = dx;
+            var half = 26 + 12 * Math.sin(t * Math.PI);
+            for (var side = -1; side <= 1; side += 2) {
+                var ln = half * (0.82 + 0.32 * Math.abs(Math.sin(i * 1.7 + side)));
+                var x1 = q.x + side * nx * ln + dx * ln * 0.55;
+                var y1 = q.y + side * ny * ln + dy * ln * 0.55;
+                var line = document.createElementNS(NS, 'line');
+                line.setAttribute('x1', q.x.toFixed(1));
+                line.setAttribute('y1', q.y.toFixed(1));
+                line.setAttribute('x2', x1.toFixed(1));
+                line.setAttribute('y2', y1.toFixed(1));
+                line.setAttribute('stroke', '#2c5a40');
+                line.setAttribute('stroke-width', '2.4');
+                line.setAttribute('stroke-linecap', 'round');
+                line.setAttribute('opacity', (0.55 + 0.4 * Math.abs(Math.sin(i * 0.9))).toFixed(2));
+                svg.appendChild(line);
+            }
+        }
+    }
+    var branches = document.querySelectorAll('.branch');
+    for (var b = 0; b < branches.length; b++) drawBranch(branches[b]);
+
+    // ---------- музыка ----------
+    var music = document.getElementById('music');
+    var musicBtn = document.getElementById('musicBtn');
+    var musicOn = false;
+    function setMusic(on) {
+        if (!music) return;
+        if (on) {
+            music.volume = 0.55;
+            var p = music.play();
+            if (p && p.catch) p.catch(function () {});
+            musicOn = true;
+            musicBtn.classList.add('is-playing');
+            musicBtn.setAttribute('aria-label', 'Выключить музыку');
+        } else {
+            music.pause();
+            musicOn = false;
+            musicBtn.classList.remove('is-playing');
+            musicBtn.setAttribute('aria-label', 'Включить музыку');
+        }
+    }
+    if (music) {
+        music.addEventListener('error', function () { musicBtn.style.display = 'none'; });
+    }
+    musicBtn.addEventListener('click', function () { setMusic(!musicOn); });
+
+    // ---------- снег ----------
+    var cvs = document.getElementById('snow');
+    var ctx = cvs.getContext('2d');
+    var flakes = [], w = 0, h = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var snowOn = false;
+
+    function resize() {
+        w = window.innerWidth; h = window.innerHeight;
+        cvs.width = w * dpr; cvs.height = h * dpr;
+        cvs.style.width = w + 'px'; cvs.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.round(Math.min(110, (w * h) / 13000));
+        flakes = [];
+        for (var i = 0; i < n; i++) {
+            flakes.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 0.8 + Math.random() * 2.2,
+                s: 0.25 + Math.random() * 0.85,
+                d: (Math.random() - 0.5) * 0.35,
+                o: 0.35 + Math.random() * 0.5
+            });
+        }
+    }
+
+    function tick() {
+        if (!snowOn) return;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.s;
+            f.x += f.d + Math.sin((f.y + i * 30) / 55) * 0.25;
+            if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+            if (f.x < -10) f.x = w + 10;
+            if (f.x > w + 10) f.x = -10;
+            ctx.beginPath();
+            ctx.fillStyle = 'rgba(255,255,255,' + (f.o * .9).toFixed(2) + ')';
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', function () { if (snowOn) resize(); });
+
+    // ---------- открытие ----------
+    var openBtn = document.getElementById('openBtn');
+    openBtn.addEventListener('click', function () {
+        document.body.classList.add('opened');
+        if (music && !musicOn) setMusic(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!reduced) {
+            resize();
+            snowOn = true;
+            requestAnimationFrame(tick);
+        }
+        var card = document.getElementById('card');
+        if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+    });
+
+    // ---------- поделиться ----------
+    var share = document.getElementById('vkShare');
+    var pageUrl = 'https://ykazateli.com/christmas-card/';
+    share.href = 'https://vk.com/share.php?url=' + encodeURIComponent(pageUrl) +
+                 '&title=' + encodeURIComponent('С Рождеством Христовым!');
+})();
+</script>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114948880', 'ym');
+
+    ym(114948880, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114948880" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+</body>
+</html>
